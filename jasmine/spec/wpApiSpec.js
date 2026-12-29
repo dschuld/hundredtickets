@@ -14,45 +14,35 @@
  * limitations under the License.
  */
 /**
- * @fileoverview This tests the Wordpress REST API connector.
+ * @fileoverview This tests the Wordpress post previews.
  * @author davidschuld@gmail.com (David Schuld)
  */
 
-describe("WP REST API", function () {
+describe("Post previews", function () {
     var wpApi;
-    var baseUrl = "https://BASE-URL";
-    var restApiPath = "restApi";
+    var original;
 
     beforeEach(function () {
-        wpApi = new s11.wpapi.WordpressConnector(baseUrl, restApiPath);
-        $ = function () {
-            return {
-                ajax: function (params) {
-                    var excerpt = {
-                        rendered: "EXCERPT-MOCK"
-                    };
-                    params.success([{excerpt}]);
-                }
-            };
-        }();
+        original = $.getJSON;
+        $.getJSON = function () {
+            return $.Deferred().resolve({test: {url: "/test/", excerpt: "EXCERPT"}});
+        };
+        wpApi = new s11.wpapi.WordpressConnector("https://BASE-URL", "excerpts.json");
     });
 
-    it("returns the correct restUrl", function () {
-        var actualRestUrl = wpApi.getRestUrl();
-        expect(actualRestUrl).toEqual(baseUrl + "/" + restApiPath);
-
+    afterEach(function () {
+        $.getJSON = original;
     });
 
-    describe("- Async", function () {
+    it("returns the preview of a post", function () {
+        var post;
+        wpApi.getPost("test", function (result) { post = result; });
+        expect(post.excerpt).toEqual("EXCERPT");
+    });
 
-        it("calls the API asynchronously", function () {
-            var post;
-            wpApi.getPost("test", function (param) {post = param;});
-
-            expect(post).toEqual("EXCERPT-MOCK");
-
-        });
-
+    it("returns null for an unknown post", function () {
+        var post;
+        wpApi.getPost("unknown", function (result) { post = result; });
+        expect(post).toBeNull();
     });
 });
-

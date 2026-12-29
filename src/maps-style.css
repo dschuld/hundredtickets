@@ -60,23 +60,39 @@ div#googleMap {
     text-align: left;
 }
 
-.gm-style-iw {
-    /*With !important here, the stupid empty area on the right is removed, but 
-    then also the photos are 650px width here. Without important is better
-    cause of automatic scaling to route pictures?*/
-    width: 500px !important;
-    top: 15px !important;
-    left: 0 !important;
+/* Info window. These are the class names that Google uses since 2024 */
+.gm-style .gm-style-iw-c {
+    width: 500px;
+    padding: 0 !important;
     background-color: #BBB;
     box-shadow: 0 1px 6px rgba(178, 178, 178, 0.6);
     border: 1px solid rgba(72, 181, 233, 0.6);
-    border-radius: 5px 5px 5px 5px;
+    border-radius: 5px;
 }
 
-.gm-style-iw div {
-        overflow: hidden;
+.gm-style .gm-style-iw-d {
+    overflow: auto !important;
 }
 
+.gm-style .gm-style-iw-tc::after {
+    background: #BBB;
+}
+
+/* Lay the close button over the title bar */
+.gm-style .gm-style-iw-chr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+#iw-container .iw-title {
+    padding-right: 50px;
+}
+
+#iw-container iframe {
+    max-width: 100%;
+}
 
 #photoFeed-window {
 
@@ -109,6 +125,12 @@ div#googleMap {
 }
 
 #about-window {
+    background-color: #BBB;
+    border: 1px solid rgba(72, 181, 233, 0.6);
+    border-radius: 5px;
+    box-sizing: border-box;
+    max-height: 440px;
+    overflow: auto;
     width: 66% !important;
     font-size: 13px;
     line-height: 20px;

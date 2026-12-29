@@ -1,0 +1,246 @@
+[
+ {
+  "name": "Gobi Trip",
+  "icon": "desert-2.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    103.8427734375,
+    44.98034238084972
+   ]
+  },
+  "content": {
+   "blog": "gobi-trip"
+  }
+ },
+ {
+  "name": "Central Mongolia & Staying with Nomads",
+  "icon": "hills.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    103.88671875,
+    47.42808726171425
+   ]
+  },
+  "content": {
+   "blog": "trip-to-central-mongolia-staying-with-nomads"
+  }
+ },
+ {
+  "name": "Temples & Scams",
+  "icon": "templehindu.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    103.87504577636719,
+    13.41900896031494
+   ]
+  },
+  "content": {
+   "blog": "temples-scams"
+  }
+ },
+ {
+  "name": "Moscow",
+  "icon": "bigcity.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    37.623538970947266,
+    55.755230500300925
+   ]
+  },
+  "content": {
+   "blog": "moscow"
+  }
+ },
+ {
+  "name": "Travelling in China",
+  "icon": "train.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    110.36556243896484,
+    30.50548389892728
+   ]
+  },
+  "content": {
+   "blog": "travelling-in-china"
+  }
+ },
+ {
+  "name": "Kitsch & Canyoning",
+  "icon": "climbing.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    108.43849182128906,
+    11.96124241940096
+   ]
+  },
+  "content": {
+   "blog": "kitsch-canyoning"
+  }
+ },
+ {
+  "name": "Nong Khiaw & Muang Ngoi",
+  "icon": "bridge_old.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    102.71392822265625,
+    20.85239522168972
+   ]
+  },
+  "content": {
+   "blog": "nong-khiaw-muang-ngoi"
+  }
+ },
+ {
+  "name": "S21 & Killing Fields",
+  "icon": "skull.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    104.93728637695312,
+    11.562612057822157
+   ]
+  },
+  "content": {
+   "blog": "s21-killing-fields"
+  }
+ },
+ {
+  "name": "China doesn't want me",
+  "icon": "stop.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    111.94622039794922,
+    43.69034253784923
+   ]
+  },
+  "content": {
+   "blog": "china-doesnt-want-me"
+  }
+ },
+ {
+  "name": "Please Talk English to Me!",
+  "icon": "conversation-map-icon.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    105.93841552734375,
+    9.814622813899064
+   ]
+  },
+  "content": {
+   "blog": "please-talk-english-to-me"
+  }
+ },
+ {
+  "name": "Please Don't Rush",
+  "icon": "pagoda-blue.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    102.13577270507812,
+    19.88555748013722
+   ]
+  },
+  "content": {
+   "blog": "please-dont-rush"
+  }
+ },
+ {
+  "name": "Great Baikal Trail",
+  "icon": "hiking2.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    104.161376953125,
+    51.53608560178475
+   ]
+  },
+  "content": {
+   "blog": "lake-baikal-great-baikal-trail"
+  }
+ },
+ {
+  "name": "Yunnan",
+  "icon": "signpost-3.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    100.01953125,
+    24.443274612305743
+   ]
+  },
+  "content": {
+   "blog": "yunnan"
+  }
+ },
+ {
+  "name": "China!",
+  "icon": "restaurant_chinese.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    103.79931640625,
+    23.664650731631614
+   ]
+  },
+  "content": {
+   "blog": "china"
+  }
+ },
+ {
+  "name": "Debela Peč",
+  "icon": "peak1.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    13.933265805244446,
+    46.39049459655789
+   ]
+  },
+  "zoom": {
+   "min": 10
+  },
+  "content": {
+   "youtube": "Xu1C_Oc4W9E"
+  }
+ },
+ {
+  "name": "Phong Nha Caves",
+  "icon": "cave-4.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    106.270751953125,
+    17.52849329349956
+   ]
+  },
+  "content": {
+   "blog": "phong-nha-caves"
+  }
+ },
+ {
+  "name": "Lenin Dance",
+  "icon": "peak1.png",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    107.58420825004578,
+    51.835591893056936
+   ]
+  },
+  "zoom": {
+   "min": 7
+  },
+  "content": {
+   "youtube": "6s7tSloRzz0"
+  }
+ }
+]

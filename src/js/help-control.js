@@ -26,25 +26,11 @@ var helpControl_PLUGIN_ID = "helpControl";
 var showHelp = function (appData, aboutWindow) {
 
     var toggleHelp = function () {
-        var displayValue = 'block';
-
-        return function () {
-
-            aboutWindow.css({
-                'display': displayValue
-            });
-
-            if (displayValue === 'block') {
-                displayValue = 'none';
-            } else {
-                displayValue = 'block';
-            }
-
-        };
-    }();
+        aboutWindow.toggle();
+    };
 
 
-    appData.controls.add("https://drive.google.com/uc?export=download&id=0B48vYXs63P2lbUFBeFRYX2g5ZDA",
+    appData.controls.add(appData.source.iconUrl('help.png'),
             "What is this all about?", function (e) {
 
                toggleHelp();
@@ -71,11 +57,11 @@ var appendDiv = function (parentElement, id, classes) {
 
 s11.pluginLoader.addPlugin(helpControl_PLUGIN_ID, function (data) {
 
-    var aboutWindowDiv = appendDiv($("#googleMap"), "about-window", ["gm-style-iw"]);
+    var aboutWindowDiv = appendDiv($("#googleMap"), "about-window", []);
 
     var aboutWindowContent = appendDiv(aboutWindowDiv, "about-window-content", ["about-window-content"]);
 
-    aboutWindowContent.html("This website is about my trip from Frankfurt to Southern Asia. You can read a <a href='" +data.wpApi.getBaseUrl() + "/a-hundred-tickets-to-bangkok' class='more-link'>blog post</a> for more info about the trip.<br><p>You can use the map to look at the route that I am taking, the places I have been to, photos, and a lot more. Many items on the map are clickable and show you some info or pictures. Somethimes there is also a corresponding blog post, which will be loaded when you click the 'Continue Reading' link.<p>The map shows the route I have already travelled and the route that I am planning to take, and the 'Find Me' button on the top of the map shows the place where I am right now.<br><p>If you just want to look at the blog posts without the map, click 'Hide Map' in the menu bar or scroll down in the area below the map. To show the map again, click 'Show Map' or scroll to the top of the page.");
+    aboutWindowContent.html("This website is about my trip from Frankfurt to Southern Asia. You can read a <a href='" +data.wpApi.getBaseUrl() + "/a-hundred-tickets-to-bangkok' class='more-link'>blog post</a> for more info about the trip.<br><p>You can use the map to look at the route that I took, the places I have been to, photos, and a lot more. Many items on the map are clickable and show you some info or pictures. Somethimes there is also a corresponding blog post, which will be loaded when you click the 'Continue Reading' link.<p>The map shows the route I have travelled.<br><p>If you just want to look at the blog posts without the map, click 'Hide Map' in the menu bar or scroll down in the area below the map. To show the map again, click 'Show Map' or scroll to the top of the page.");
 
 
 
@@ -86,7 +72,8 @@ s11.pluginLoader.addPlugin(helpControl_PLUGIN_ID, function (data) {
     appendDiv(aboutWindowFooter, "about-window-divider-2", ["about-window-button"]);
 
 
-    aboutWindowCloseButton.click(function () {
+    aboutWindowCloseButton.click(function (e) {
+        e.preventDefault();
         $("#about-window").css({
             'display': 'none'
         });

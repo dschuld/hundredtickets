@@ -114,6 +114,8 @@ var factory = {
 
             },
             streetViewControl: false,
+            fullscreenControl: false,
+            cameraControl: false,
             zoomControl: true,
             zoomControlOptions: {
                 position: google.maps.ControlPosition.LEFT_CENTER
@@ -163,13 +165,11 @@ var factory = {
 //
 //
 //        var mapboxMap = createMapTypeOptions("Mapbox", function (coord, zoom) {
-//            return "https://api.mapbox.com/styles/v1/mapbox/light-v9/tiles/" + zoom + "/" + coord.x + "/" + coord.y + "?access_token=pk.eyJ1IjoiZHNjaHVsZCIsImEiOiJjaXA4Mm5xazkwMDJwdXRubXBxa25peTV4In0.uCnPaGteG5-H80uO13RiOw";
 //        });
 //        registerMapType(map, mapboxMap, s11.util.MapTypeId.MAPBOX);
 //
 //
 //        var mapboxMap = createMapTypeOptions("Mapbox-Sat", function (coord, zoom) {
-//            return "https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/" + zoom + "/" + coord.x + "/" + coord.y + "?access_token=pk.eyJ1IjoiZHNjaHVsZCIsImEiOiJjaXA4Mm5xazkwMDJwdXRubXBxa25peTV4In0.uCnPaGteG5-H80uO13RiOw";
 //        });
 //        registerMapType(map, mapboxMap, s11.util.MapTypeId.MAPBOX_SATELLITE);
 //
@@ -212,6 +212,7 @@ var factory = {
 var registerMapType = function (map, options, mapTypeId) {
 
     var mapTypeOsm = new google.maps.ImageMapType(options);
+    mapTypeOsm.getTileUrl = options.getTileUrl;
     map.mapTypes.set(mapTypeId, mapTypeOsm);
 };
 

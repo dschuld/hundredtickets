@@ -35,7 +35,7 @@ function centerMap(lat, lng) {
 function readOptions() {
 
 
-    var optionsUrl = wpdata.tripOptionsUrl ? wpdata.tripOptionsUrl : './tripOptions.json';
+    var optionsUrl = wpdata.tripOptionsUrl ? wpdata.tripOptionsUrl : '../dist/tripOptions.json';
 
     var styleUrl = wpdata.mapStyleUrl ? wpdata.mapStyleUrl : '../config/mapStyle.json';
 
@@ -60,7 +60,7 @@ function initialize(mapStyle) {
     map = factory.createMap(tripOptions.initCenter[1], tripOptions.initCenter[0], tripOptions.initZoom, 'googleMap', tripOptions.mapboxKey, tripOptions.mapboxStyle, mapStyle);
 
 
-    map.setMapTypeId(Math.random() > tripOptions.tileServerRatio ? google.maps.MapTypeId.TERRAIN : s11.util.MapTypeId.MAPBOX_CUST_OUT);
+    useCustomTilesIfAvailable();
 
     factory.addEventListener(map, 'click', function (e) {
         toGeoJsonTextFromLatLng(e.latLng);
@@ -83,22 +83,7 @@ function initialize(mapStyle) {
 
     var controls = new s11.controls.ControlsContainer(map);
 
-    if (!wpdata.restApiPath) {
-        wpdata.restApiPath = '/wp-json/wp/v2/posts/';
-    }
-    if (!wpdata.wpBaseUrl) {
-        wpdata.wpBaseUrl = 'http://192.168.1.58/wordpress/';
-    }
-
-    var wpApi = new s11.wpapi.WordpressConnector(wpdata.wpBaseUrl, wpdata.restApiPath);
-    AWS.config.apiVersions = {
-        dynamodb: '2012-08-10'
-    };
-    AWS.config.region = 'eu-central-1';
-    AWS.config.credentials = new AWS.CognitoIdentityCredentials({
-        IdentityPoolId: 'eu-central-1:8549458d-24ed-44ea-b5af-66196c3f8e68'
-    });
-    
+    var wpApi = new s11.wpapi.WordpressConnector(wpdata.wpBaseUrl || '', wpdata.excerptsUrl || '../data/excerpts.json');
     var globalData = {
         "map": map,
         "trip": trip,
@@ -108,7 +93,8 @@ function initialize(mapStyle) {
             log(message);
         },
         "controls": controls,
-        "wpApi": wpApi
+        "wpApi": wpApi,
+        "source": new s11.data.StaticSource(wpdata.mapDataUrl || '../data/', wpdata.mapIconUrl || '../icons/')
     };
 
 
@@ -118,6 +104,21 @@ function initialize(mapStyle) {
         $('#debug-window').html("<textarea id='debug' readonly='true'>").show();
     }
 
+}
+
+/**
+ * Switches from the styled Google terrain map to the custom Mapbox tiles, but only once a test tile has loaded. If 
+ * the Mapbox style or key stops working, visitors keep the Google map instead of seeing an empty one.
+ */
+function useCustomTilesIfAvailable() {
+    if (!tripOptions.mapboxKey) {
+        return;
+    }
+    var probe = new Image();
+    probe.onload = function () {
+        map.setMapTypeId(s11.util.MapTypeId.MAPBOX_CUST_OUT);
+    };
+    probe.src = map.mapTypes.get(s11.util.MapTypeId.MAPBOX_CUST_OUT).getTileUrl({x: 0, y: 0}, 0);
 }
 
 s11.tooltip = function () {

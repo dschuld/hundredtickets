@@ -27,14 +27,8 @@ s11.ui = s11.ui || {};
 
 var places_PLUGIN_ID = "places";
 
-var addPlaces = function (data) {
-    queryPlaces(data);
-
-
-};
-
 var checkIfVisible = function (data, place, zoomJson) {
-    if (data.map.getZoom() <= zoomJson.max && map.getZoom() >= zoomJson.min) {
+    if (data.map.getZoom() <= zoomJson.max && data.map.getZoom() >= zoomJson.min) {
         place.getMarker().setMap(data.map);
     } else {
         place.getMarker().setMap(null);
@@ -45,9 +39,10 @@ var checkIfVisible = function (data, place, zoomJson) {
 
 var configureVisibility = function (zoom, place, data) {
 
-    var zoomJson = JSON.parse(zoom);
-    zoomJson.max = zoomJson.max ? zoomJson.max : 100;
-    zoomJson.min = zoomJson.min ? zoomJson.min : -1;
+    var zoomJson = {
+        max: zoom.max ? zoom.max : 100,
+        min: zoom.min ? zoom.min : -1
+    };
     data.factory.addEventListener(data.map, 'zoom_changed', function () {
         checkIfVisible(data, place, zoomJson);
     });
@@ -56,71 +51,27 @@ var configureVisibility = function (zoom, place, data) {
 
 };
 
-var addPlace = function (item, data, defaultIcon) {
-    if (!item.location) {
-        return;
-    }
-    var json = JSON.parse(item.location.S);
-    var geoJson = s11.util.loadGeoJSON(json, {
-        strokeColor: "#000000",
-        strokeOpacity: 1,
-        strokeWeight: 1,
-        fillColor: "#AAAAAA",
-        fillOpacity: 0.5
-    });
-
-    var icon = item.icon ? item.icon.S : defaultIcon;
-    var place = s11.geomodel.Place.createFromData(item.name.S, icon, geoJson.position);
+var addPlace = function (item, data) {
+    var position = data.factory.createLatLng(item.location.coordinates[1], item.location.coordinates[0]);
+    var place = s11.geomodel.Place.createFromData(item.name, data.source.iconUrl(item.icon), position);
     place.setMap(data.map);
 
     if (item.zoom) {
-        configureVisibility(item.zoom.S, place, data);
+        configureVisibility(item.zoom, place, data);
     }
 
-    place.setInfoWindowContentProvider(s11.ui.getContentProvider(item.content.S, item.name.S, data.wpApi));
+    place.setInfoWindowContentProvider(s11.ui.getContentProvider(item.content, item.name, data.wpApi));
     data.factory.addEventListener(place.getMarker(), 'click', s11.ui.InfoWindow.show);
     data.trip.addPlaces(place);
-}
-
-function queryPlaces(data) {
-
-        //Need to disable checksum validation, apparently above a certain threshold
-        //DynamoDB does some compression stuff which causes the check to fail
-        //--> queries with max 13 items returned worked, above this it failed.
-        // see https://github.com/aws/aws-sdk-js/issues/405
-        var dynamodb = new AWS.DynamoDB({dynamoDbCrc32: false});
-
-        var queryParams = {
-            ExpressionAttributeValues: {
-                ":v1": {
-                    N: "2"
-                }
-            },
-            KeyConditionExpression: "visible = :v1",
-            IndexName: 'visible-index',
-            TableName: data.tripOptions.placeTableName
-        };
-
-        dynamodb.query(queryParams, function (err, result) {
-            if (err) {
-                console.log(err, err.stack); // an error occurred
-            } else {
-                var defaultIcon = result.Items.filter(function (item) {
-                    var is = !item.location;
-                    return is;
-                })[0].icon.S;
-                result.Items.forEach(function (item) {
-                    addPlace(item, data, defaultIcon);
-
-                });
-            }
-        });
-
-        s11.pluginLoader.onLoad(places_PLUGIN_ID, true);    
-
-
-}
+};
 
 s11.pluginLoader.addPlugin(places_PLUGIN_ID, function (data) {
-    addPlaces(data);
+    data.source.load('places', function (places) {
+        places.forEach(function (item) {
+            addPlace(item, data);
+        });
+        s11.pluginLoader.onLoad(places_PLUGIN_ID, true);
+    }, function () {
+        s11.pluginLoader.onLoad(places_PLUGIN_ID, false);
+    });
 });

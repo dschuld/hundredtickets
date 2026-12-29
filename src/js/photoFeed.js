@@ -53,80 +53,42 @@ var createThumbnailHtml = function (picture, flickrLink) {
 };
 
 
-var addPhotoFeed = function (appData, mc, jsonUrl) {
+var addPhoto = function (photo, appData) {
+    var location = appData.factory.createLatLng(photo.lat, photo.lng);
+    var marker = s11.geomodel.Place.createFromData("", appData.source.iconUrl('camera.png'), location).getMarker();
 
-   
-    console.log(jsonUrl);
-    jsonFlickrFeed = function (feedObject) {
-        feedObject.items.map(function (entry) {
-            return {
-                picture: entry.media.m,
-                flickrLink: entry.link,
-                date: entry.date_taken,
-                lat: entry.latitude,
-                lng: entry.longitude
-            };
-        }).forEach(function (photo) {
-            var location = appData.factory.createLatLng(photo.lat, photo.lng);
-            var photoMarker = s11.geomodel.Place.createFromData("", "https://drive.google.com/uc?export=download&id=0B48vYXs63P2lYlRrcWJldllkQmc", location);
-            photoMarker.setMap(appData.map);
+    appData.factory.addEventListener(marker, 'mouseout', function () {
+        photoFeedWindow.hide();
+    });
+    appData.factory.addEventListener(marker, 'click', function () {
+        window.open(photo.link);
+    });
+    appData.factory.addEventListener(marker, 'mouseover', function () {
+        s11.tooltip.hide();
+        photoFeedWindow.show(location, photo.picture, photo.link, appData.map);
+    });
 
-            mc.addMarker(photoMarker.getMarker());
-            appData.factory.addEventListener(photoMarker.getMarker(), 'mouseout', function () {
-                photoFeedWindow.hide();
-            });
+    return marker;
+};
 
-            appData.factory.addEventListener(photoMarker.getMarker(), 'click', function () {
-                window.open(photo.flickrLink);
-            });
-            appData.factory.addEventListener(photoMarker.getMarker(), 'mouseover', function (e) {
+s11.pluginLoader.addPlugin(photoFeed_PLUGIN_ID, function (data) {
 
-                photoFeedWindow.show(e.latLng, photo.picture, photo.flickrLink, appData.map);
-
-            });
+    data.source.load('photos', function (photos) {
+        var markers = photos.map(function (photo) {
+            return addPhoto(photo, data);
         });
-    };
 
-    $.ajax({
-        url: jsonUrl,
-        data: {format: "json"},
-        dataType: "jsonp"
-
+        new MarkerClusterer(data.map, markers, {
+            gridSize: 20,
+            styles: [{
+                    url: data.source.iconUrl('camera.png'),
+                    width: 25,
+                    height: 25,
+                    textSize: 10
+                }]
+        });
+        s11.pluginLoader.onLoad(photoFeed_PLUGIN_ID, true);
+    }, function () {
+        s11.pluginLoader.onLoad(photoFeed_PLUGIN_ID, false);
     });
-
-    s11.pluginLoader.onLoad(photoFeed_PLUGIN_ID, true);
-};
-
-var createPhotoWindowContent = function (picture, flickrLink) {
-
-    var imageString = '<a href="' + flickrLink + '"  target="_blank"><img src="' + picture + '" height="auto" width="auto" /></a>';
-
-    var contentString = '<div id="iw-container">' +
-            '<div class="iw-content">' +
-            imageString +
-            '</div>' +
-            '</div>';
-
-    return contentString;
-};
-
-s11.pluginLoader.addPlugin(photoFeed_PLUGIN_ID,function(data)
-{
-var mc = new MarkerClusterer(map, [], {
-        gridSize: 20,
-        styles: [{
-                url: 'https://drive.google.com/uc?export=download&id=0B48vYXs63P2lYlRrcWJldllkQmc',
-                width: 25,
-                height: 25,
-                textSize: 10
-            }]
-    });
-data.tripOptions.flickrTags.split(',').forEach(function(tag) {
-    var jsonUrl = "https://api.flickr.com/services/feeds/geo/?id=" + data.tripOptions.flickrId + "&lang=en-us&format=json&georss=true&tagmode=any&tags=" + tag;
-    addPhotoFeed(data, mc, jsonUrl);
-
-
-     });
-
 });
-
